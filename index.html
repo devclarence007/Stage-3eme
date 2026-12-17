@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon stage à l'EAE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,17,32,0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #1e293b;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: white;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* ACCUEIL */
+.hero {
+    min-height: 430px;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 80% 30%, #164e6380, transparent 50%),
+        linear-gradient(135deg, #0f172a, #111c35);
+}
+
+.tag {
+    color: #38bdf8;
+    background: #0c4a6e55;
+    border: 1px solid #075985;
+    padding: 7px 15px;
+    border-radius: 30px;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 25px 0 15px;
+    color: white;
+    max-width: 750px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #94a3b8;
+    max-width: 600px;
+    font-size: 17px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    background: #0284c7;
+    color: white;
+    padding: 13px 22px;
+    width: fit-content;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: #0ea5e9;
+    transform: translateY(-3px);
+}
+
+/* CONTENU */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+.section-label {
+    color: #38bdf8;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+h2 {
+    color: white;
+    font-size: 30px;
+    margin: 10px 0 20px;
+}
+
+h3 {
+    color: white;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #aab6c8;
+    margin-bottom: 18px;
+}
+
+/* CARTES */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.card {
+    background: #151f32;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #0284c7;
+    box-shadow: 0 10px 30px #00000030;
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.card p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* TABLEAU */
+.table-wrapper {
+    overflow-x: auto;
+    margin: 25px 0 40px;
+    border: 1px solid #263449;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th {
+    background: #172a43;
+    color: #38bdf8;
+    text-align: left;
+    padding: 17px;
+    font-size: 13px;
+}
+
+td {
+    padding: 16px;
+    border-top: 1px solid #263449;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #1e293b;
+}
+
+code {
+    color: #7dd3fc;
+    background: #0c2538;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* CARACTERISTIQUES */
+.specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.spec {
+    background: #151f32;
+    border: 1px solid #263449;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.spec small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.spec strong {
+    display: block;
+    font-size: 21px;
+    color: #38bdf8;
+    margin-top: 5px;
+}
+
+/* LISTES */
+ul {
+    list-style: none;
+    margin: 15px 0 30px;
+}
+
+li {
+    padding: 9px 0 9px 27px;
+    color: #b7c4d6;
+    position: relative;
+}
+
+li::before {
+    content: "✓";
+    color: #38bdf8;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* SEPARATION */
+hr {
+    border: none;
+    border-top: 1px solid #263449;
+}
+
+/* CONCLUSION */
+.conclusion {
+    background: linear-gradient(135deg, #0c4a6e55, #151f32);
+    border: 1px solid #075985;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 35px;
+}
+
+.conclusion p {
+    margin: 0;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* MOBILE */
+@media(max-width: 650px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 75px 7%;
+    }
+
+    .container {
+        padding: 55px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">STAGE<span>.EAE</span></div>
+    <div>
+        <a href="#presentation">Présentation</a>
+        <a href="#jour1">Jour 1</a>
+        <a href="#outils">Outils</a>
+    </div>
+</nav>
+
+<!-- ACCUEIL -->
+<header class="hero">
+    <span class="tag">Rapport de stage · 3ème</span>
+
+    <h1>Mon stage de découverte <span>à l'EAE</span></h1>
+
+    <p>
+        Deux jours d'immersion dans le monde de l'informatique,
+        à la découverte du matériel, des systèmes Linux
+        et des outils utilisés par les développeurs.
+    </p>
+
+    <a href="#presentation" class="hero-button">
+        Découvrir mon expérience ↓
+    </a>
+</header>
+
+<!-- PRESENTATION -->
+<section class="container" id="presentation">
+    <span class="section-label">Introduction</span>
+    <h2>Présentation du stage</h2>
+
+    <p>
+        Ce dépôt a pour objectif de présenter les activités réalisées
+        et les connaissances acquises durant mes deux jours de stage à l'EAE.
+        Cette expérience m'a permis de découvrir différents aspects
+        du domaine informatique et de mieux comprendre le fonctionnement
+        des outils utilisés au quotidien par les professionnels.
+    </p>
+</section>
+
+<hr>
+
+<!-- JOUR 1 -->
+<section class="container" id="jour1">
+
+    <span class="section-label">Première journée</span>
+    <h2>Jour 1 – Découverte de l'informatique</h2>
+
+    <p>
+        Cette première journée était consacrée à la découverte
+        de l'architecture d'un ordinateur et des outils informatiques.
+    </p>
+
+    <h2>01. Architecture d'un ordinateur</h2>
+
+    <p>
+        Durant cette première demi-journée, j'ai découvert les principaux
+        composants matériels d'un ordinateur ainsi que les caractéristiques
+        techniques qui permettent de décrire ses performances.
+    </p>
+
+    <h3>Découverte des commandes Linux</h3>
+
+    <p>
+        Nous avons utilisé plusieurs commandes dans le terminal Linux
+        afin d'obtenir des informations sur l'ordinateur :
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>COMMANDE</th>
+                    <th>DESCRIPTION</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>lscpu</code></td>
+                    <td>Affiche les informations sur le processeur (CPU).</td>
+                </tr>
+                <tr>
+                    <td><code>free -h</code></td>
+                    <td>Affiche la quantité de mémoire vive (RAM) utilisée et disponible.</td>
+                </tr>
+                <tr>
+                    <td><code>sudo dmidecode -t memory</code></td>
+                    <td>Affiche des informations détaillées sur la mémoire installée.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Caractéristiques techniques de l'ordinateur</h3>
+
+    <p>
+        Grâce à ces commandes, nous avons pu identifier
+        les caractéristiques suivantes :
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>Processeur (CPU)</h3>
+            <p>Intel Core i7-9750H</p>
+
+            <div class="specs">
+                <div class="spec">
+                    <small>Génération</small>
+                    <strong>9ème</strong>
+                </div>
+                <div class="spec">
+                    <small>Architecture</small>
+                    <strong>64 bits</strong>
+                </div>
+                <div class="spec">
+                    <small>Cœurs physiques</small>
+                    <strong>6</strong>
+                </div>
+                <div class="spec">
+                    <small>Threads</small>
+                    <strong>12</strong>
+                </div>
+                <div class="spec">
+                    <small>Fréquence moyenne</small>
+                    <strong>2,60 GHz</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>Mémoire vive (RAM)</h3>
+            <p>Capacité de mémoire installée</p>
+            <div class="spec">
+                <small>Capacité totale</small>
+                <strong>16 Go</strong>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<hr>
+
+<!-- OUTILS -->
+<section class="container" id="outils">
+
+    <span class="section-label">Développement informatique</span>
+    <h2>02. Découverte des outils de développement</h2>
+
+    <p>
+        Au cours de cette demi-journée, j'ai également découvert
+        plusieurs outils utilisés dans le domaine du développement informatique.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">💻</div>
+            <h3>Visual Studio Code</h3>
+
+            <p>
+                Découverte de <strong>Visual Studio Code</strong>,
+                un environnement de développement permettant notamment :
+            </p>
+
+            <ul>
+                <li>D'écrire et de modifier du code.</li>
+                <li>D'organiser les fichiers d'un projet.</li>
+                <li>D'utiliser un terminal intégré.</li>
+                <li>De travailler sur différents langages de programmation.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🐙</div>
+            <h3>GitHub</h3>
+
+            <p>
+                Découverte de <strong>GitHub</strong>, une plateforme permettant
+                d'héberger des projets informatiques et de travailler avec Git
+                pour gérer les différentes versions du code.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="conclusion">
+        <span class="section-label">Bilan de la demi-journée</span>
+        <h3>Ce que j'ai appris</h3>
+
+        <p>
+            Cette première demi-journée m'a permis de découvrir
+            l'architecture matérielle d'un ordinateur ainsi que les premiers
+            outils utilisés par les développeurs informatiques.
+            J'ai également appris à utiliser des commandes Linux
+            pour obtenir des informations techniques sur une machine.
+        </p>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Rapport de stage de 3ème · EAE</p>
+    <p>Découverte du monde de l'informatique</p>
+</footer>
+
+</body>
+</html>
